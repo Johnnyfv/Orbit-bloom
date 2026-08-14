@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Orbit Bloom" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#05060a" />
+  <meta name="description" content="Orbit Bloom — an interactive generative harmonic field inspired by a compact parametric formula." />
+  <title>Orbit Bloom — Harmonic Field Visualizer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles-v3.css" />
+</head>
+<body>
+  <canvas id="field" aria-label="Interactive generative harmonic field"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <div class="eyebrow">GENERATIVE LAB / 002</div>
+        <h1>Orbit Bloom</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-button" id="playBtn" title="Pause / play (Space)" aria-label="Pause animation">
+        <span id="playIcon">❚❚</span>
+      </button>
+      <button class="pill-button" id="randomBtn" title="Switch to a different geometry world (R)">✦ Switch world</button>
+      <button class="pill-button" id="saveBtn" title="Save current frame as PNG (S)">⇩ Save frame</button>
+      <button class="icon-button mobile-only" id="panelToggleMobile" title="Controls" aria-label="Open controls">☰</button>
+    </div>
+  </header>
+
+  <div class="panel-backdrop" id="panelBackdrop" aria-hidden="true"></div>
+
+  <aside id="controlPanel" class="panel glass" aria-label="Visualizer controls" aria-hidden="false">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">FIELD CONTROLS</div>
+        <div class="panel-title">Choose a geometry world</div>
+      </div>
+      <div class="panel-head-actions">
+        <button class="icon-button mobile-close" id="panelCloseMobile" title="Close controls" aria-label="Close controls">×</button>
+        <button class="icon-button" id="panelToggle" title="Collapse controls" aria-label="Collapse controls">›</button>
+      </div>
+    </div>
+
+    <div class="preset-row" id="presetRow" aria-label="Pattern presets"></div>
+
+    <div class="engine-section">
+      <div class="engine-section-head"><span>GEOMETRY WORLDS</span><span>six independent renderers</span></div>
+      <div class="engine-grid" id="engineRow" aria-label="Geometry engines"></div>
+      <p class="engine-copy" id="engineCopy"></p>
+    </div>
+
+    <details open>
+      <summary><span>Pattern engine</span><span class="summary-hint">geometry</span></summary>
+      <div class="controls-grid">
+        <label class="control"><span>Strands <output data-out="strands"></output></span><input data-key="strands" type="range" min="6" max="120" step="1"></label>
+        <label class="control"><span>Samples <output data-out="samples"></output></span><input data-key="samples" type="range" min="160" max="1100" step="10"></label>
+        <label class="control"><span>n start <output data-out="nStart"></output></span><input data-key="nStart" type="range" min="1" max="140" step="1"></label>
+        <label class="control"><span>n spacing <output data-out="nStep"></output></span><input data-key="nStep" type="range" min="1" max="14" step="0.25"></label>
+        <label class="control"><span>Trace length <output data-out="trace"></output></span><input data-key="trace" type="range" min="0.12" max="2.4" step="0.01"></label>
+        <label class="control"><span>Radius exponent <output data-out="exponent"></output></span><input data-key="exponent" type="range" min="0.8" max="2.3" step="0.01"></label>
+        <label class="control"><span>Denominator <output data-out="denominator"></output></span><input data-key="denominator" type="range" min="80" max="2400" step="10"></label>
+        <label class="control"><span>Latitude warp <output data-out="thetaScale"></output></span><input data-key="thetaScale" type="range" min="0" max="2.8" step="0.01"></label>
+        <label class="control"><span>Inner scale <output data-out="innerScale"></output></span><input data-key="innerScale" type="range" min="0.01" max="0.4" step="0.005"></label>
+        <label class="control"><span>Carrier freq <output data-out="frequency"></output></span><input data-key="frequency" type="range" min="1" max="160" step="0.1"></label>
+        <label class="control"><span>Azimuth twist <output data-out="twist"></output></span><input data-key="twist" type="range" min="0.005" max="0.35" step="0.0025"></label>
+        <label class="control"><span>Symmetry <output data-out="symmetry"></output></span><input data-key="symmetry" type="range" min="1" max="8" step="1"></label>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span>Light & color</span><span class="summary-hint">atmosphere</span></summary>
+      <div class="segmented" id="paletteRow" aria-label="Color palette"></div>
+      <div class="controls-grid">
+        <label class="control"><span>Line width <output data-out="lineWidth"></output></span><input data-key="lineWidth" type="range" min="0.25" max="3" step="0.05"></label>
+        <label class="control"><span>Glow <output data-out="glow"></output></span><input data-key="glow" type="range" min="0" max="30" step="1"></label>
+        <label class="control"><span>Opacity <output data-out="opacity"></output></span><input data-key="opacity" type="range" min="0.04" max="0.95" step="0.01"></label>
+        <label class="control"><span>Hue drift <output data-out="hueDrift"></output></span><input data-key="hueDrift" type="range" min="0" max="120" step="1"></label>
+        <label class="control"><span>Bloom core <output data-out="coreGlow"></output></span><input data-key="coreGlow" type="range" min="0" max="1" step="0.01"></label>
+        <label class="control"><span>Trail memory <output data-out="trail"></output></span><input data-key="trail" type="range" min="0" max="0.92" step="0.01"></label>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>Motion & camera</span><span class="summary-hint">space</span></summary>
+      <div class="controls-grid">
+        <label class="control"><span>Morph speed <output data-out="speed"></output></span><input data-key="speed" type="range" min="0" max="2.5" step="0.01"></label>
+        <label class="control"><span>Auto orbit <output data-out="orbitSpeed"></output></span><input data-key="orbitSpeed" type="range" min="0" max="0.6" step="0.005"></label>
+        <label class="control"><span>Tilt X <output data-out="rotX"></output></span><input data-key="rotX" type="range" min="-1.57" max="1.57" step="0.01"></label>
+        <label class="control"><span>Tilt Y <output data-out="rotY"></output></span><input data-key="rotY" type="range" min="-1.57" max="1.57" step="0.01"></label>
+        <label class="control"><span>Spin Z <output data-out="rotZ"></output></span><input data-key="rotZ" type="range" min="-3.14" max="3.14" step="0.01"></label>
+        <label class="control"><span>Zoom <output data-out="zoom"></output></span><input data-key="zoom" type="range" min="0.35" max="2.3" step="0.01"></label>
+        <label class="control"><span>Perspective <output data-out="perspective"></output></span><input data-key="perspective" type="range" min="1.2" max="5" step="0.05"></label>
+        <label class="control"><span>Depth pulse <output data-out="pulse"></output></span><input data-key="pulse" type="range" min="0" max="0.45" step="0.01"></label>
+      </div>
+      <div class="toggle-row">
+        <label class="switch"><input id="starsToggle" type="checkbox" checked><span></span>Star dust</label>
+        <label class="switch"><input id="depthToggle" type="checkbox" checked><span></span>Depth fade</label>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>Inspiration</span><span class="summary-hint">your references</span></summary>
+      <p class="microcopy">Three source frames are bundled with the app. Tap one to open it full-size.</p>
+      <div class="refs">
+        <button data-ref="assets/reference-1.png"><img src="assets/reference-1.png" alt="Reference image 1"></button>
+        <button data-ref="assets/reference-2.jpeg"><img src="assets/reference-2.jpeg" alt="Reference image 2"></button>
+        <button data-ref="assets/reference-3.jpeg"><img src="assets/reference-3.jpeg" alt="Reference image 3"></button>
+      </div>
+    </details>
+
+    <div class="panel-foot">
+      <button class="ghost-button" id="resetBtn">Reset preset</button>
+      <button class="ghost-button" id="copyLinkBtn">Copy share link</button>
+    </div>
+  </aside>
+
+  <section class="formula-card glass" id="formulaCard">
+    <div class="formula-topline"><span class="live-dot"></span> <span id="formulaMode">PETAL ORBITS · SEEDED BY F(n,t)</span></div>
+    <div class="formula">
+      <span class="f-symbol">F(n,t)</span>
+      <span>=</span>
+      <span class="matrix-bracket">[</span>
+      <span class="matrix">
+        <span><span class="frac"><sup>n<sup>3/2</sup></sup><i></i><sub>n + 1000</sub></span></span>
+        <span>sin(0.1n sin(83.3333t))</span>
+        <span>0.1nt</span>
+      </span>
+      <span class="matrix-bracket">]</span>
+    </div>
+    <div class="formula-note">The seed equation now drives <strong>six genuinely different geometry engines</strong> instead of one field with cosmetic parameter changes.</div>
+  </section>
+
+  <div class="hint glass" id="hint">
+    <span class="desktop-hint"><span>drag</span> orbit · <span>wheel</span> zoom · <span>space</span> pause · <span>R</span> remix · <span>H</span> hide UI</span>
+    <span class="touch-hint"><span>drag</span> orbit · <span>pinch</span> zoom · <span>double-tap</span> center</span>
+  </div>
+
+  <div class="meter glass"><span id="engineMeter">PETALS</span> <i></i> <span id="fps">60</span> FPS <i></i> <span id="points">0</span> pts <i></i> <span id="quality">AUTO</span></div>
+  <nav class="mobile-dock glass" id="mobileDock" aria-label="Quick controls">
+    <button id="mobileRandomBtn" aria-label="Switch to a different geometry world"><span class="dock-icon">✦</span><small>Switch</small></button>
+    <button id="mobilePlayBtn" aria-label="Pause animation"><span class="dock-icon" id="mobilePlayIcon">❚❚</span><small id="mobilePlayLabel">Pause</small></button>
+    <button id="mobilePanelBtn" aria-label="Open field controls"><span class="dock-icon">≋</span><small>Controls</small></button>
+    <button id="mobileSaveBtn" aria-label="Share current frame"><span class="dock-icon">↥</span><small>Share</small></button>
+  </nav>
+
+
+  <dialog id="refDialog" class="ref-dialog">
+    <button id="closeDialog" class="icon-button" aria-label="Close reference image">×</button>
+    <img id="dialogImage" alt="Expanded reference image" />
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app-v3.js" defer></script>
+</body>
+</html>
