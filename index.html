@@ -14,7 +14,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles-v3.css" />
+  <link rel="stylesheet" href="styles-v4.css" />
 </head>
 <body>
   <canvas id="field" aria-label="Interactive generative harmonic field"></canvas>
@@ -33,6 +33,7 @@
       <button class="icon-button" id="playBtn" title="Pause / play (Space)" aria-label="Pause animation">
         <span id="playIcon">❚❚</span>
       </button>
+      <button class="pill-button journey-button" id="journeyBtn" title="Let Orbit Bloom drift between geometry worlds (D)">∞ Drift</button>
       <button class="pill-button" id="randomBtn" title="Switch to a different geometry world (R)">✦ Switch world</button>
       <button class="pill-button" id="saveBtn" title="Save current frame as PNG (S)">⇩ Save frame</button>
       <button class="icon-button mobile-only" id="panelToggleMobile" title="Controls" aria-label="Open controls">☰</button>
@@ -60,6 +61,26 @@
       <div class="engine-grid" id="engineRow" aria-label="Geometry engines"></div>
       <p class="engine-copy" id="engineCopy"></p>
     </div>
+
+
+    <details open class="living-section">
+      <summary><span>Living field</span><span class="summary-hint">drift · touch · gravity</span></summary>
+      <div class="toggle-grid">
+        <label class="switch"><input id="journeyToggle" type="checkbox"><span></span>Journey mode</label>
+        <label class="switch"><input id="touchToggle" type="checkbox" checked><span></span>Touch physics</label>
+        <label class="switch"><input id="spectralToggle" type="checkbox" checked><span></span>Spectral color</label>
+        <label class="switch"><input id="singularityToggle" type="checkbox"><span></span>Singularity</label>
+      </div>
+      <div class="controls-grid living-controls">
+        <label class="control"><span>World duration <output data-out="journeyHold"></output></span><input data-key="journeyHold" type="range" min="20" max="90" step="1"></label>
+        <label class="control"><span>Morph overlap <output data-out="journeyTransition"></output></span><input data-key="journeyTransition" type="range" min="5" max="24" step="1"></label>
+        <label class="control"><span>Touch gravity <output data-out="touchStrength"></output></span><input data-key="touchStrength" type="range" min="0" max="1.5" step="0.01"></label>
+        <label class="control"><span>Spectral energy <output data-out="spectralStrength"></output></span><input data-key="spectralStrength" type="range" min="0" max="1.5" step="0.01"></label>
+        <label class="control"><span>Black-hole gravity <output data-out="singularityStrength"></output></span><input data-key="singularityStrength" type="range" min="0" max="1.6" step="0.01"></label>
+        <label class="control"><span>Event horizon <output data-out="horizon"></output></span><input data-key="horizon" type="range" min="0.04" max="0.32" step="0.005"></label>
+      </div>
+      <p class="microcopy living-copy"><strong>Touch the artwork, not just the camera.</strong> Hold to attract nearby filaments, flick to inject angular momentum, pinch to open the form, and double-tap to send a harmonic shockwave through it. Turn on Singularity, then drag the black core itself.</p>
+    </details>
 
     <details open>
       <summary><span>Pattern engine</span><span class="summary-hint">geometry</span></summary>
@@ -143,12 +164,13 @@
   </section>
 
   <div class="hint glass" id="hint">
-    <span class="desktop-hint"><span>drag</span> orbit · <span>wheel</span> zoom · <span>space</span> pause · <span>R</span> remix · <span>H</span> hide UI</span>
-    <span class="touch-hint"><span>drag</span> orbit · <span>pinch</span> zoom · <span>double-tap</span> center</span>
+    <span class="desktop-hint"><span>drag</span> orbit / sculpt · <span>double-click</span> shockwave · <span>D</span> drift · <span>space</span> pause · <span>H</span> hide UI</span>
+    <span class="touch-hint"><span>touch</span> sculpt · <span>hold</span> attract · <span>pinch</span> open · <span>double-tap</span> shockwave</span>
   </div>
 
   <div class="meter glass"><span id="engineMeter">PETALS</span> <i></i> <span id="fps">60</span> FPS <i></i> <span id="points">0</span> pts <i></i> <span id="quality">AUTO</span></div>
   <nav class="mobile-dock glass" id="mobileDock" aria-label="Quick controls">
+    <button id="mobileJourneyBtn" aria-label="Toggle Journey mode"><span class="dock-icon">∞</span><small id="mobileJourneyLabel">Drift</small></button>
     <button id="mobileRandomBtn" aria-label="Switch to a different geometry world"><span class="dock-icon">✦</span><small>Switch</small></button>
     <button id="mobilePlayBtn" aria-label="Pause animation"><span class="dock-icon" id="mobilePlayIcon">❚❚</span><small id="mobilePlayLabel">Pause</small></button>
     <button id="mobilePanelBtn" aria-label="Open field controls"><span class="dock-icon">≋</span><small>Controls</small></button>
@@ -162,6 +184,6 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app-v3.js" defer></script>
+  <script src="app-v4.js" defer></script>
 </body>
 </html>

@@ -1,45 +1,42 @@
-# Orbit Bloom — Geometry Worlds Edition
+# Orbit Bloom — Living Field v4
 
-A zero-build, iPhone-first GitHub Pages generative-art playground inspired by the supplied `F(n,t)` references.
+A zero-build GitHub Pages generative-art instrument inspired by the supplied harmonic-field references. v4 adds four major systems on top of the six independent geometry engines.
 
-## What changed in v3
+## New in v4
 
-The original build routed every preset through one spherical field renderer, so different presets could collapse into the same bright center-burst. This version uses **six independent geometry engines**. Switching worlds changes the actual path construction, not just color and parameter values.
+- **Journey mode / Drift** — Orbit Bloom automatically evolves from one geometry world into another. Transitions crossfade, rotate, contract, expand, and shift palette instead of hard-cutting between presets. World duration and morph overlap are adjustable.
+- **Direct touch physics** — touch the form itself. Hold to attract nearby filaments, drag through the artwork to bend it, flick to inject angular momentum, pinch to physically open the geometry, and double-tap to emit a harmonic shockwave.
+- **Spectral color physics** — color now responds to spatial position, 3D depth, and apparent motion. Fast/deep regions create chromatic caustics on top of the line gradients.
+- **Singularity** — enable a movable black hole that gravitationally lenses every geometry engine. It includes orbit capture, an event horizon, photon ring, accretion rings, and chromatic lens glow. Drag the black core to move it.
 
-1. **Petal Orbits** — closed loops that return to a shared origin, modeled after reference 1.
-2. **Coil Sun** — radial corkscrews / chained loops, modeled after reference 2.
-3. **Atomic Weave** — hypotrochoid lace with a hollow center, modeled after reference 3.
-4. **Ripple Crown** — concentric interference rings plus radial filaments.
-5. **Gravity Knot** — a real 3D torus-knot ribbon with braided parallel strands.
-6. **Raw Field** — the original spherical interpretation of `F(n,t)`, now isolated as one optional family.
+## iPhone controls
 
-The **Switch** action deliberately chooses a *different* geometry world from the current one before randomizing it, so consecutive results are structurally different.
+- **Drift** toggles Journey mode.
+- **Switch** jumps to a different geometry engine immediately.
+- **Touch/hold inside the form** sculpts and attracts the field.
+- **Flick** adds rotational momentum.
+- **Pinch** opens the geometry and applies a smaller camera zoom.
+- **Double-tap** launches a shockwave.
+- With **Singularity** enabled, touch and drag the black core to reposition it.
 
-## iPhone-first features
+The bottom-sheet controls contain Journey duration, morph overlap, touch gravity, spectral energy, black-hole gravity, and event-horizon size.
 
-- Safe-area layout for Dynamic Island, notches, and the Home indicator.
-- Thumb-friendly bottom dock: **Switch, Pause/Play, Controls, Share**.
-- Native-feeling bottom-sheet controls; swipe its header down to dismiss.
-- One-finger orbit, pinch-to-zoom, and double-tap recentering.
-- Adaptive render fidelity designed to keep the six engines responsive on iPhone.
-- iOS Share Sheet image export.
-- Add-to-Home-Screen metadata, app icons, standalone mode, and offline caching.
-- Dynamic viewport sizing for Safari's expanding/collapsing browser chrome.
+## Desktop shortcuts
+
+- `Space` — pause / play
+- `R` — switch world
+- `D` — Journey mode
+- `G` — singularity
+- `C` — recenter camera
+- `S` — save frame
+- `H` — hide UI
+- `1`–`6` — choose a geometry engine
 
 ## Deploy to GitHub Pages
 
-1. Put the **contents of this folder** at the repository root.
+1. Replace the contents of your existing Pages repo with the contents of this folder.
 2. Commit and push.
-3. In GitHub: **Settings → Pages → Deploy from a branch**.
-4. Choose your default branch and `/ (root)`.
-5. Reload the published page once after deployment so the v3 service worker replaces the older cached build.
-
-For the most immersive iPhone experience, open the site in Safari and use **Share → Add to Home Screen**.
-
-## Gestures & shortcuts
-
-On iPhone: drag to orbit, pinch to zoom, double-tap to recenter, and use **Switch** to jump to a different geometry family.
-
-On desktop: drag to orbit, wheel to zoom, `Space` to pause, `R` to switch worlds, `S` to save, `H` to hide/show UI, and number keys `1–6` to select the six worlds.
+3. GitHub Pages can continue to deploy from the repository root.
+4. The service-worker cache name is bumped to `orbit-bloom-living-v4`, and the app now loads `app-v4.js` + `styles-v4.css`, so existing phones should pick up the new build instead of remaining stuck on v3 assets.
 
 No build step or external dependency is required.
