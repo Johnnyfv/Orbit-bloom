@@ -14,7 +14,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles-v4.css" />
+  <link rel="stylesheet" href="styles-v5.css" />
 </head>
 <body>
   <canvas id="field" aria-label="Interactive generative harmonic field"></canvas>
@@ -33,7 +33,7 @@
       <button class="icon-button" id="playBtn" title="Pause / play (Space)" aria-label="Pause animation">
         <span id="playIcon">❚❚</span>
       </button>
-      <button class="pill-button journey-button" id="journeyBtn" title="Let Orbit Bloom drift between geometry worlds (D)">∞ Drift</button>
+      <button class="pill-button journey-button" id="journeyBtn" title="Let Orbit Bloom drift between nine authored geometry worlds (Raw Field excluded) (D)">∞ Drift</button>
       <button class="pill-button" id="randomBtn" title="Switch to a different geometry world (R)">✦ Switch world</button>
       <button class="pill-button" id="saveBtn" title="Save current frame as PNG (S)">⇩ Save frame</button>
       <button class="icon-button mobile-only" id="panelToggleMobile" title="Controls" aria-label="Open controls">☰</button>
@@ -57,7 +57,7 @@
     <div class="preset-row" id="presetRow" aria-label="Pattern presets"></div>
 
     <div class="engine-section">
-      <div class="engine-section-head"><span>GEOMETRY WORLDS</span><span>six independent renderers</span></div>
+      <div class="engine-section-head"><span>GEOMETRY WORLDS</span><span>ten independent renderers</span></div>
       <div class="engine-grid" id="engineRow" aria-label="Geometry engines"></div>
       <p class="engine-copy" id="engineCopy"></p>
     </div>
@@ -73,7 +73,7 @@
       </div>
       <div class="controls-grid living-controls">
         <label class="control"><span>World duration <output data-out="journeyHold"></output></span><input data-key="journeyHold" type="range" min="20" max="90" step="1"></label>
-        <label class="control"><span>Morph overlap <output data-out="journeyTransition"></output></span><input data-key="journeyTransition" type="range" min="5" max="24" step="1"></label>
+        <label class="control"><span>Morph transition <output data-out="journeyTransition"></output></span><input data-key="journeyTransition" type="range" min="5" max="24" step="1"></label>
         <label class="control"><span>Touch gravity <output data-out="touchStrength"></output></span><input data-key="touchStrength" type="range" min="0" max="1.5" step="0.01"></label>
         <label class="control"><span>Spectral energy <output data-out="spectralStrength"></output></span><input data-key="spectralStrength" type="range" min="0" max="1.5" step="0.01"></label>
         <label class="control"><span>Black-hole gravity <output data-out="singularityStrength"></output></span><input data-key="singularityStrength" type="range" min="0" max="1.6" step="0.01"></label>
@@ -87,7 +87,7 @@
       <div class="controls-grid">
         <label class="control"><span>Strands <output data-out="strands"></output></span><input data-key="strands" type="range" min="6" max="120" step="1"></label>
         <label class="control"><span>Samples <output data-out="samples"></output></span><input data-key="samples" type="range" min="160" max="1100" step="10"></label>
-        <label class="control"><span>n start <output data-out="nStart"></output></span><input data-key="nStart" type="range" min="1" max="140" step="1"></label>
+        <label class="control"><span>n start <output data-out="nStart"></output></span><input data-key="nStart" type="range" min="1" max="140" step="0.5"></label>
         <label class="control"><span>n spacing <output data-out="nStep"></output></span><input data-key="nStep" type="range" min="1" max="14" step="0.25"></label>
         <label class="control"><span>Trace length <output data-out="trace"></output></span><input data-key="trace" type="range" min="0.12" max="2.4" step="0.01"></label>
         <label class="control"><span>Radius exponent <output data-out="exponent"></output></span><input data-key="exponent" type="range" min="0.8" max="2.3" step="0.01"></label>
@@ -96,7 +96,7 @@
         <label class="control"><span>Inner scale <output data-out="innerScale"></output></span><input data-key="innerScale" type="range" min="0.01" max="0.4" step="0.005"></label>
         <label class="control"><span>Carrier freq <output data-out="frequency"></output></span><input data-key="frequency" type="range" min="1" max="160" step="0.1"></label>
         <label class="control"><span>Azimuth twist <output data-out="twist"></output></span><input data-key="twist" type="range" min="0.005" max="0.35" step="0.0025"></label>
-        <label class="control"><span>Symmetry <output data-out="symmetry"></output></span><input data-key="symmetry" type="range" min="1" max="8" step="1"></label>
+        <label class="control"><span>Symmetry <output data-out="symmetry"></output></span><input data-key="symmetry" type="range" min="1" max="8" step="0.5"></label>
       </div>
     </details>
 
@@ -104,9 +104,9 @@
       <summary><span>Light & color</span><span class="summary-hint">atmosphere</span></summary>
       <div class="segmented" id="paletteRow" aria-label="Color palette"></div>
       <div class="controls-grid">
-        <label class="control"><span>Line width <output data-out="lineWidth"></output></span><input data-key="lineWidth" type="range" min="0.25" max="3" step="0.05"></label>
+        <label class="control"><span>Line width <output data-out="lineWidth"></output></span><input data-key="lineWidth" type="range" min="0.25" max="3" step="0.025"></label>
         <label class="control"><span>Glow <output data-out="glow"></output></span><input data-key="glow" type="range" min="0" max="30" step="1"></label>
-        <label class="control"><span>Opacity <output data-out="opacity"></output></span><input data-key="opacity" type="range" min="0.04" max="0.95" step="0.01"></label>
+        <label class="control"><span>Opacity <output data-out="opacity"></output></span><input data-key="opacity" type="range" min="0.04" max="0.95" step="0.005"></label>
         <label class="control"><span>Hue drift <output data-out="hueDrift"></output></span><input data-key="hueDrift" type="range" min="0" max="120" step="1"></label>
         <label class="control"><span>Bloom core <output data-out="coreGlow"></output></span><input data-key="coreGlow" type="range" min="0" max="1" step="0.01"></label>
         <label class="control"><span>Trail memory <output data-out="trail"></output></span><input data-key="trail" type="range" min="0" max="0.92" step="0.01"></label>
@@ -121,9 +121,9 @@
         <label class="control"><span>Tilt X <output data-out="rotX"></output></span><input data-key="rotX" type="range" min="-1.57" max="1.57" step="0.01"></label>
         <label class="control"><span>Tilt Y <output data-out="rotY"></output></span><input data-key="rotY" type="range" min="-1.57" max="1.57" step="0.01"></label>
         <label class="control"><span>Spin Z <output data-out="rotZ"></output></span><input data-key="rotZ" type="range" min="-3.14" max="3.14" step="0.01"></label>
-        <label class="control"><span>Zoom <output data-out="zoom"></output></span><input data-key="zoom" type="range" min="0.35" max="2.3" step="0.01"></label>
+        <label class="control"><span>Zoom <output data-out="zoom"></output></span><input data-key="zoom" type="range" min="0.35" max="2.3" step="0.005"></label>
         <label class="control"><span>Perspective <output data-out="perspective"></output></span><input data-key="perspective" type="range" min="1.2" max="5" step="0.05"></label>
-        <label class="control"><span>Depth pulse <output data-out="pulse"></output></span><input data-key="pulse" type="range" min="0" max="0.45" step="0.01"></label>
+        <label class="control"><span>Depth pulse <output data-out="pulse"></output></span><input data-key="pulse" type="range" min="0" max="0.45" step="0.005"></label>
       </div>
       <div class="toggle-row">
         <label class="switch"><input id="starsToggle" type="checkbox" checked><span></span>Star dust</label>
@@ -160,7 +160,7 @@
       </span>
       <span class="matrix-bracket">]</span>
     </div>
-    <div class="formula-note">The seed equation now drives <strong>six genuinely different geometry engines</strong> instead of one field with cosmetic parameter changes.</div>
+    <div class="formula-note">The seed equation now drives <strong>ten genuinely different geometry engines</strong>. Journey mode drifts through nine authored worlds while Raw Field remains available for manual exploration.</div>
   </section>
 
   <div class="hint glass" id="hint">
@@ -184,6 +184,6 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app-v4.js" defer></script>
+  <script src="app-v5.js" defer></script>
 </body>
 </html>

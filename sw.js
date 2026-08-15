@@ -1,9 +1,9 @@
-const CACHE = 'orbit-bloom-living-v4';
+const CACHE = 'orbit-bloom-living-v5';
 const ASSETS = [
   './',
   './index.html',
-  './styles-v4.css',
-  './app-v4.js',
+  './styles-v5.css',
+  './app-v5.js',
   './manifest.webmanifest',
   './favicon.svg',
   './apple-touch-icon.png',

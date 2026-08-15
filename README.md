@@ -1,25 +1,37 @@
-# Orbit Bloom — Living Field v4
+# Orbit Bloom — Living Field v5
 
-A zero-build GitHub Pages generative-art instrument inspired by the supplied harmonic-field references. v4 adds four major systems on top of the six independent geometry engines.
+A zero-build GitHub Pages generative-art instrument inspired by the supplied harmonic-field references.
 
-## New in v4
+## New in v5
 
-- **Journey mode / Drift** — Orbit Bloom automatically evolves from one geometry world into another. Transitions crossfade, rotate, contract, expand, and shift palette instead of hard-cutting between presets. World duration and morph overlap are adjustable.
-- **Direct touch physics** — touch the form itself. Hold to attract nearby filaments, drag through the artwork to bend it, flick to inject angular momentum, pinch to physically open the geometry, and double-tap to emit a harmonic shockwave.
-- **Spectral color physics** — color now responds to spatial position, 3D depth, and apparent motion. Fast/deep regions create chromatic caustics on top of the line gradients.
-- **Singularity** — enable a movable black hole that gravitationally lenses every geometry engine. It includes orbit capture, an event horizon, photon ring, accretion rings, and chromatic lens glow. Drag the black core to move it.
+- **10 geometry worlds** — Petal Bloom, Coil Sun, Atomic Weave, Ripple Crown, Gravity Knot, DNA Halo, Möbius Veil, Lissajous Nebula, Crystal Cage, and Raw Field.
+- **Raw Field is excluded from Journey mode only.** It remains fully available from the preset/geometry controls and through Switch World.
+- **Cleaner Journey transitions.** The old full-scene crossfade has been replaced with a three-stage transition: the source collapses into a luminous harmonic portal, the portal carries the color/energy handoff, and the destination grows out of the same point. Long trail memory is temporarily shortened during the handoff so the old world does not linger and then vanish.
+- **Preset defaults normalized.** Every authored style except Raw Field starts with all style controls at exactly 50% of their slider range. Morph Speed and Auto Orbit start at their maximum values for every style, including Raw Field. Raw Field keeps its original formula-specific tuning for the remaining controls.
+- **Journey uses the real preset defaults.** It no longer secretly mutates the next world's sliders during the transition, which makes handoffs more consistent and much smoother.
 
-## iPhone controls
+## Geometry worlds
+
+1. Petal Bloom
+2. Coil Sun
+3. Atomic Weave
+4. Ripple Crown
+5. Gravity Knot
+6. DNA Halo — interlaced toroidal helices
+7. Möbius Veil — one-sided ribbon threads
+8. Lissajous Nebula — nested 3D harmonic loops
+9. Crystal Cage — faceted geodesic shell
+0. Raw Field — the original spherical F(n,t) interpretation
+
+## Living-field controls
 
 - **Drift** toggles Journey mode.
-- **Switch** jumps to a different geometry engine immediately.
-- **Touch/hold inside the form** sculpts and attracts the field.
-- **Flick** adds rotational momentum.
-- **Pinch** opens the geometry and applies a smaller camera zoom.
-- **Double-tap** launches a shockwave.
-- With **Singularity** enabled, touch and drag the black core to reposition it.
-
-The bottom-sheet controls contain Journey duration, morph overlap, touch gravity, spectral energy, black-hole gravity, and event-horizon size.
+- **Switch World** jumps to a different geometry engine immediately; unlike Journey, it can still land on Raw Field.
+- Touch/hold inside the form to attract filaments.
+- Flick to inject angular momentum.
+- Pinch to open the geometry.
+- Double-tap to launch a shockwave.
+- Enable **Singularity** and drag the black core to reposition it.
 
 ## Desktop shortcuts
 
@@ -30,13 +42,14 @@ The bottom-sheet controls contain Journey duration, morph overlap, touch gravity
 - `C` — recenter camera
 - `S` — save frame
 - `H` — hide UI
-- `1`–`6` — choose a geometry engine
+- `1`–`9` — authored geometry worlds
+- `0` — Raw Field
 
 ## Deploy to GitHub Pages
 
 1. Replace the contents of your existing Pages repo with the contents of this folder.
 2. Commit and push.
 3. GitHub Pages can continue to deploy from the repository root.
-4. The service-worker cache name is bumped to `orbit-bloom-living-v4`, and the app now loads `app-v4.js` + `styles-v4.css`, so existing phones should pick up the new build instead of remaining stuck on v3 assets.
+4. The service-worker cache is bumped to `orbit-bloom-living-v5`, and the app loads `app-v5.js` + `styles-v5.css`, so existing phones should refresh onto this build.
 
 No build step or external dependency is required.
